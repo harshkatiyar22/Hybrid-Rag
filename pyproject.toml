@@ -54,7 +54,7 @@ dependencies = [
 [project.optional-dependencies]
 connectors = [
     "atlassian-python-api>=5.0.0,<6",
-    "notion-client>=2.2,<3",
+    "notion-client>=2.2,<4",
     "PyGithub>=2.5,<3",
     "google-api-python-client>=2.198.0,<3",
     "google-auth-oauthlib>=1.4.0,<2",
