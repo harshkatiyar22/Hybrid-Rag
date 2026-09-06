@@ -1,0 +1,45 @@
+version: 2
+updates:
+  # Python dependencies (uv lockfile + pyproject).
+  - package-ecosystem: "uv"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    # Allow up to five concurrent grouped version-update PRs, keeping routine
+    # dependency maintenance active without creating an unbounded review queue.
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    groups:
+      # Batch low-risk minor/patch bumps into a single PR. Major bumps stay
+      # individual so they get reviewed on their own.
+      python-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    # benchmark-qed 0.4 removed the provider module used by Metronix's
+    # benchmarker.  Its 0.x minor release is therefore breaking; retain the
+    # explicit <0.4 compatibility cap in pyproject.toml until it is migrated.
+    ignore:
+      - dependency-name: "benchmark-qed"
+        update-types:
+          - "version-update:semver-minor"
+
+  # GitHub Actions versions used in workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    # Allow up to five concurrent grouped action-update PRs, keeping CI
+    # dependency maintenance active without creating an unbounded review queue.
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      # One PR for all action-version bumps (CI-only, low risk).
+      github-actions:
+        patterns:
+          - "*"

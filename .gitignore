@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Project planning (local workflow artifacts)
+.planning/
+.superpowers/
+docs/superpowers/
+docs/specs/
+
+# Claude/AI artifacts
+.claude/
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+.env*.backup
+.env.old
+
+# Installer-generated, per-deployment artifacts (contain the MCP API key)
+metronix-hermes-setup/
+metronix-claude-code-setup/
+metronix-codex-setup/
+metronix-openclaw-setup/
+metronix-agent-setup/
+
+# Data
+/data/
+
+# Logs
+/logs/
+
+# Testing
+.pytest_cache/
+eval_results/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+.metronix/
+
+# Local scratch files
+.scratch/
+.gh_alerts.json
+.gh_alerts_summary.json
+.gh_probe.graphql
+
+# Runtime state (opencode tooling)
+.omx/
+
+# LongMemEval benchmark
+benchmarks/longmemeval/.venv/
+benchmarks/longmemeval/results/
+benchmarks/longmemeval/data/
+benchmarks/longmemeval/.env.benchmark
+benchmarks/longmemeval/.env
+benchmarks/locomo/.venv/
+benchmarks/locomo/results/
+benchmarks/locomo/data/
+benchmarks/locomo/.env.benchmark
+docs/oss-docs-plan.md
